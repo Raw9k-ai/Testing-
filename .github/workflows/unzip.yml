@@ -1,8 +1,6 @@
-name: Auto Unzip
+name: Unpack Existing Zip
 on:
-  push:
-    paths:
-      - '**.zip'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -10,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract and clean up
+      - name: Extract and delete zip
         run: |
           for z in *.zip; do
             unzip -o "$z"
@@ -19,5 +17,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add .
-          git commit -m "Unpack zip archive"
+          git commit -m "Extract zip contents"
           git push
